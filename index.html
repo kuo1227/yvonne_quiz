@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>黃帝內經・體內濕氣檢測｜中醫體質自評</title>
+  <meta name="description" content="依據《黃帝內經》痺論、水脹、太陰陽明論等篇章，透過互動問卷評估您的體內濕氣狀況，並獲得個人化的中醫養生建議。" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="黃帝內經・體內濕氣自我評估" />
+  <meta property="og:description" content="依據《黃帝內經》理論，透過 20 道題目評估您的體內濕氣狀況，獲得個人化中醫養生建議。" />
+  <meta property="og:image" content="img/og-cover.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="黃帝內經・體內濕氣自我評估" />
+  <meta name="twitter:description" content="依據《黃帝內經》理論，透過 20 道題目評估您的體內濕氣狀況，獲得個人化中醫養生建議。" />
+  <meta name="twitter:image" content="img/og-cover.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --jade: #1a6b4a;
+      --jade-light: #2d8f64;
+      --jade-dark: #0f4530;
+      --teal: #0d7377;
+      --teal-light: #14a085;
+      --gold: #c9a84c;
+      --gold-light: #e8c870;
+      --cream: #f5f0e8;
+      --ink: #1a1a2e;
+      --mist: rgba(255,255,255,0.08);
+      --glass: rgba(255,255,255,0.06);
+      --glass-border: rgba(255,255,255,0.15);
+      --shadow-deep: 0 20px 60px rgba(0,0,0,0.4);
+      --shadow-card: 0 8px 32px rgba(0,0,0,0.3);
+      --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: #0a1628;
+      color: #e8e4d9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── Animated Background ─── */
+    .bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(26,107,74,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(13,115,119,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse 100% 50% at 50% 50%, rgba(10,22,40,1) 0%, #050d1a 100%);
+    }
+    .bg-canvas::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle 1px at 20% 30%, rgba(201,168,76,0.4) 0%, transparent 100%),
+        radial-gradient(circle 1px at 70% 20%, rgba(201,168,76,0.3) 0%, transparent 100%),
+        radial-gradient(circle 1px at 40% 70%, rgba(201,168,76,0.2) 0%, transparent 100%),
+        radial-gradient(circle 1px at 85% 60%, rgba(255,255,255,0.15) 0%, transparent 100%),
+        radial-gradient(circle 1px at 10% 80%, rgba(255,255,255,0.1) 0%, transparent 100%);
+    }
+
+    /* ─── Floating Particles ─── */
+    .particle {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      animation: float-particle linear infinite;
+      z-index: 0;
+    }
+    @keyframes float-particle {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-20vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* ─── Layout ─── */
+    .app-container {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* ─── Header ─── */
+    .site-header {
+      text-align: center;
+      padding: 40px 0 20px;
+      position: relative;
+    }
+    .site-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 50%; transform: translateX(-50%);
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, transparent, var(--gold));
+    }
+    .header-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      color: var(--gold-light);
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      backdrop-filter: blur(10px);
+    }
+    .header-badge::before { content: '◆'; font-size: 0.6rem; }
+    .site-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #e8c870, #c9a84c, #a07830);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1.3;
+      margin-bottom: 12px;
+    }
+    .site-subtitle {
+      font-size: 0.95rem;
+      color: rgba(232,228,217,0.65);
+      letter-spacing: 0.5px;
+      line-height: 1.6;
+    }
+    .classic-quote {
+      margin: 24px auto;
+      max-width: 560px;
+      padding: 16px 24px;
+      border-left: 2px solid var(--gold);
+      border-right: 2px solid var(--gold);
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.88rem;
+      color: rgba(201,168,76,0.8);
+      text-align: center;
+      font-style: italic;
+      letter-spacing: 1px;
+      line-height: 1.8;
+    }
+
+    /* ─── Hero Image ─── */
+    .hero-image-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      margin: 16px 0 32px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+    }
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10,22,40,0.1), rgba(10,22,40,0.6));
+    }
+    .hero-text {
+      position: absolute;
+      bottom: 20px; left: 24px;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.1rem;
+      color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+    }
+    .hero-text span { color: var(--gold-light); }
+
+    /* ─── Info Cards (Before Quiz) ─── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .info-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      text-align: center;
+      transition: var(--transition);
+    }
+    .info-card:hover { transform: translateY(-3px); border-color: rgba(201,168,76,0.3); }
+    .info-card-icon { font-size: 2rem; margin-bottom: 10px; }
+    .info-card-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .info-card-desc {
+      font-size: 0.78rem;
+      color: rgba(232,228,217,0.6);
+      line-height: 1.6;
+    }
+
+    /* ─── Quiz Section ─── */
+    .quiz-section {
+      position: relative;
+    }
+    .progress-bar-wrap {
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      height: 6px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, var(--jade), var(--gold));
+      transition: width 0.5s ease;
+      width: 0%;
+    }
+    .progress-text {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: rgba(232,228,217,0.5);
+      margin-bottom: 28px;
+    }
+
+    /* ─── Question Card ─── */
+    .question-card {
+      background: linear-gradient(135deg, rgba(26,107,74,0.12), rgba(13,115,119,0.08));
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 36px 40px;
+      backdrop-filter: blur(20px);
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+      transition: var(--transition);
+      display: none;
+    }
+    .question-card.active {
+      display: block;
+      animation: slideInUp 0.4s ease forwards;
+    }
+    @keyframes slideInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-category {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      opacity: 0.8;
+    }
+    .question-text {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.15rem;
+      font-weight: 500;
+      line-height: 1.7;
+      color: #f0ece0;
+      margin-bottom: 8px;
+    }
+    .question-classical {
+      font-size: 0.78rem;
+      color: rgba(201,168,76,0.6);
+      margin-bottom: 28px;
+      font-style: italic;
+      font-family: 'Noto Serif TC', serif;
+      line-height: 1.6;
+    }
+
+    .options-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1.5px solid rgba(255,255,255,0.1);
+      border-radius: 14px;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      color: rgba(232,228,217,0.85);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      position: relative;
+      overflow: hidden;
+    }
+    .option-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26,107,74,0.3), rgba(13,115,119,0.2));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .option-btn:hover { border-color: rgba(201,168,76,0.4); transform: translateX(4px); }
+    .option-btn:hover::before { opacity: 1; }
+    .option-btn.selected {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.12);
+      color: #f0ece0;
+    }
+    .option-btn.selected::before { opacity: 1; }
+    .option-indicator {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      flex-shrink: 0;
+      transition: var(--transition);
+      color: rgba(232,228,217,0.5);
+      position: relative;
+      z-index: 1;
+    }
+    .option-btn.selected .option-indicator {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+    .option-label {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ─── Navigation ─── */
+    .quiz-nav {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      transition: var(--transition);
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: rgba(232,228,217,0.7);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--jade), var(--teal));
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(26,107,74,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(26,107,74,0.5); }
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold), #a07830);
+      color: var(--ink);
+      font-weight: 700;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.3);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(201,168,76,0.4); }
+
+    /* ─── Start Screen ─── */
+    #startScreen {
+      text-align: center;
+      padding: 20px 0;
+    }
+    .start-cta {
+      background: linear-gradient(135deg, rgba(26,107,74,0.15), rgba(13,115,119,0.1));
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 40px;
+      backdrop-filter: blur(20px);
+      margin-bottom: 24px;
+    }
+    .start-cta h2 {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.4rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+    .start-cta p {
+      color: rgba(232,228,217,0.7);
+      font-size: 0.9rem;
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .quiz-stats {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 28px;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-size: 2rem;
+      font-family: 'Noto Serif TC', serif;
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+    .stat-label { font-size: 0.75rem; color: rgba(232,228,217,0.5); margin-top: 2px; }
+
+    /* ─── Results Screen ─── */
+    #resultScreen { display: none; }
+    #resultScreen.visible { display: block; animation: slideInUp 0.6s ease; }
+
+    .result-card {
+      background: linear-gradient(135deg, rgba(26,107,74,0.15), rgba(13,115,119,0.1));
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 48px 40px;
+      backdrop-filter: blur(20px);
+      text-align: center;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .result-card::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .result-level-badge {
+      display: inline-block;
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+    .result-score-ring {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      margin: 0 auto 24px;
+    }
+    .score-ring-svg { transform: rotate(-90deg); }
+    .score-ring-bg { fill: none; stroke: rgba(255,255,255,0.08); stroke-width: 8; }
+    .score-ring-fill {
+      fill: none;
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .score-ring-text {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .score-number {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .score-label-sm {
+      font-size: 0.7rem;
+      color: rgba(232,228,217,0.5);
+      margin-top: 4px;
+    }
+    .result-level-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #f0ece0;
+      margin-bottom: 8px;
+    }
+    .result-level-subtitle {
+      font-size: 0.9rem;
+      color: rgba(232,228,217,0.65);
+      margin-bottom: 20px;
+    }
+    .result-quote {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.85rem;
+      color: rgba(201,168,76,0.8);
+      font-style: italic;
+      padding: 12px 20px;
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 10px;
+      display: inline-block;
+      line-height: 1.8;
+    }
+
+    /* ─── Analysis Details ─── */
+    .analysis-section {
+      margin-bottom: 28px;
+    }
+    .section-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1.1rem;
+      color: var(--gold-light);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, rgba(201,168,76,0.4), transparent);
+    }
+
+    .symptom-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .symptom-tag {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      border: 1px solid;
+      transition: var(--transition);
+    }
+    .symptom-tag.active {
+      background: rgba(201,168,76,0.15);
+      border-color: rgba(201,168,76,0.4);
+      color: var(--gold-light);
+    }
+    .symptom-tag.inactive {
+      background: rgba(255,255,255,0.04);
+      border-color: rgba(255,255,255,0.08);
+      color: rgba(232,228,217,0.35);
+      text-decoration: line-through;
+    }
+    .symptom-caption {
+      font-size: 0.73rem;
+      color: rgba(232,228,217,0.42);
+      margin-bottom: 14px;
+      font-style: italic;
+      line-height: 1.6;
+    }
+    .score-raw-label {
+      font-size: 0.62rem;
+      color: rgba(232,228,217,0.35);
+      margin-top: 2px;
+    }
+
+    /* ─── Acupoint Cards ─── */
+    .acupoint-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .acupoint-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 14px;
+      transition: var(--transition);
+    }
+    .acupoint-item:hover {
+      border-color: rgba(201,168,76,0.35);
+      background: rgba(201,168,76,0.06);
+      transform: translateY(-2px);
+    }
+    .acupoint-name {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .acupoint-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      box-shadow: 0 0 6px rgba(201,168,76,0.6);
+    }
+    .acupoint-meta {
+      font-size: 0.71rem;
+      line-height: 1.7;
+      color: rgba(232,228,217,0.6);
+    }
+    .acupoint-meta strong {
+      color: rgba(232,228,217,0.85);
+      font-weight: 500;
+    }
+    .acupoint-badge {
+      display: inline-block;
+      font-size: 0.65rem;
+      padding: 2px 8px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* ─── Dimension Bars ─── */
+    .dimensions-grid {
+      display: grid;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .dimension-item {}
+    .dimension-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .dimension-name {
+      font-size: 0.85rem;
+      color: rgba(232,228,217,0.8);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dimension-name .dim-icon { font-size: 1rem; }
+    .dimension-score {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+    .dim-bar-track {
+      height: 8px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .dim-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1.2s cubic-bezier(0.34, 1.2, 0.64, 1);
+      width: 0%;
+    }
+
+    /* ─── Advice Cards ─── */
+    .advice-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .advice-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 22px;
+      backdrop-filter: blur(12px);
+      transition: var(--transition);
+    }
+    .advice-card:hover { transform: translateY(-3px); border-color: rgba(201,168,76,0.3); }
+    .advice-card-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .advice-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .advice-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f0ece0;
+    }
+    .advice-content {
+      font-size: 0.83rem;
+      color: rgba(232,228,217,0.7);
+      line-height: 1.8;
+    }
+    .advice-content ul { padding-left: 16px; }
+    .advice-content li { margin-bottom: 4px; }
+    .advice-classical-ref {
+      margin-top: 10px;
+      font-size: 0.72rem;
+      color: rgba(201,168,76,0.55);
+      font-style: italic;
+      font-family: 'Noto Serif TC', serif;
+    }
+
+    /* ─── Warning Banner ─── */
+    .medical-disclaimer {
+      background: rgba(255,200,50,0.06);
+      border: 1px solid rgba(255,200,50,0.2);
+      border-radius: 12px;
+      padding: 14px 20px;
+      font-size: 0.75rem;
+      color: rgba(255,200,100,0.6);
+      text-align: center;
+      margin-top: 32px;
+      line-height: 1.7;
+    }
+
+    /* ─── Restart Button ─── */
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 32px;
+      flex-wrap: wrap;
+    }
+
+    /* ─── Resume Banner ─── */
+    .resume-banner {
+      background: linear-gradient(135deg, rgba(13,115,119,0.2), rgba(26,107,74,0.15));
+      border: 1px solid rgba(20,160,133,0.4);
+      border-radius: 16px;
+      padding: 18px 22px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      backdrop-filter: blur(12px);
+      animation: slideInUp 0.5s ease;
+    }
+    .resume-banner-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .resume-banner-text { flex: 1; min-width: 160px; }
+    .resume-banner-text p {
+      font-size: 0.85rem;
+      color: var(--teal-light);
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+    .resume-banner-text small {
+      font-size: 0.72rem;
+      color: rgba(232,228,217,0.45);
+    }
+    .resume-actions { display: flex; gap: 8px; flex-shrink: 0; }
+    .btn-resume {
+      padding: 8px 18px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: var(--transition);
+    }
+    .btn-resume-primary {
+      background: linear-gradient(135deg, var(--teal), var(--jade));
+      color: #fff;
+    }
+    .btn-resume-primary:hover { transform: translateY(-1px); opacity: 0.9; }
+    .btn-resume-ghost {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(232,228,217,0.5);
+    }
+    .btn-resume-ghost:hover { border-color: rgba(255,255,255,0.3); color: rgba(232,228,217,0.75); }
+
+    /* ─── Acupoint Image ─── */
+    .acupoint-diagram {
+      width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255,255,255,0.08);
+      cursor: pointer;
+      transition: var(--transition);
+      max-height: 200px;
+      object-fit: cover;
+    }
+    .acupoint-diagram:hover { border-color: rgba(201,168,76,0.35); transform: scale(1.01); }
+    .acupoint-img-expand {
+      position: fixed;
+      inset: 0;
+      background: rgba(5,13,26,0.92);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: pointer;
+      animation: fadeIn 0.3s ease;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .acupoint-img-expand img {
+      max-width: 100%;
+      max-height: 90vh;
+      border-radius: 16px;
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+      border: 1px solid rgba(201,168,76,0.3);
+    }
+
+    /* ─── Share Toast ─── */
+    .share-toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(26,107,74,0.95);
+      border: 1px solid rgba(74,222,128,0.4);
+      color: #e8e4d9;
+      padding: 12px 24px;
+      border-radius: 24px;
+      font-size: 0.85rem;
+      backdrop-filter: blur(12px);
+      z-index: 9998;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+    }
+    .share-toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* ─── Share Modal (Story preview) ─── */
+    .story-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5,13,26,0.92);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 24px;
+      animation: fadeIn 0.3s ease;
+    }
+    .story-modal canvas {
+      max-width: min(360px, 90vw);
+      max-height: 70vh;
+      border-radius: 16px;
+      box-shadow: 0 0 60px rgba(0,0,0,0.8);
+    }
+    .story-modal-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    .story-close {
+      position: absolute;
+      top: 20px; right: 20px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      color: #fff;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .story-close:hover { background: rgba(255,255,255,0.2); }
+
+    /* ─── Responsive ─── */
+    @media (max-width: 600px) {
+      .question-card { padding: 24px 20px; }
+      .result-card { padding: 32px 20px; }
+      .quiz-stats { gap: 20px; }
+      .start-cta { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-canvas"></div>
+
+  <div class="app-container">
+    <!-- ─── Site Header ─── -->
+    <header class="site-header">
+      <div class="header-badge">黃帝內經・中醫體質檢測</div>
+      <h1 class="site-title">體內濕氣自我評估</h1>
+      <p class="site-subtitle">依據《黃帝內經》痺論、水脹、太陰陽明論等篇章之理論<br>探索您的濕氣體質，獲得個人化養生建議</p>
+      <div class="classic-quote">
+        「諸濕腫滿，皆屬於脾。」<br>
+        <small style="font-size:0.72em;opacity:0.7;">──《黃帝內經・素問・至真要大論》</small>
+      </div>
+    </header>
+
+    <!-- ─── Hero Image ─── -->
+    <div class="hero-image-wrap">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=860&auto=format&fit=crop&q=80" 
+           alt="中醫養生意境圖" 
+           onerror="this.style.display='none'" />
+      <div class="hero-overlay"></div>
+      <div class="hero-text">中醫辨證・<span>知濕調身</span></div>
+    </div>
+
+    <!-- ─── Info Grid ─── -->
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-icon">💧</div>
+        <div class="info-card-title">什麼是濕氣？</div>
+        <div class="info-card-desc">中醫認為「濕」為六淫之一，脾胃失調易生內濕，影響氣血運行</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🌿</div>
+        <div class="info-card-title">黃帝內經依據</div>
+        <div class="info-card-desc">問題設計參考《痺論》、《脹論》、《太陰陽明論》相關症候描述</div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-icon">🎯</div>
+        <div class="info-card-title">評估面向</div>
+        <div class="info-card-desc">從身體、腸胃、精神、外觀四個維度全面評估您的濕氣狀況</div>
+      </div>
+    </div>
+
+    <!-- ─── Start Screen ─── -->
+    <div id="startScreen">
+      <!-- Resume Banner (hidden by default, shown if saved progress exists) -->
+      <div id="resumeBanner" class="resume-banner" style="display:none;">
+        <div class="resume-banner-icon">📋</div>
+        <div class="resume-banner-text">
+          <p>偵測到上次未完成的測驗</p>
+          <small id="resumeInfo">正在讀取進度…</small>
+        </div>
+        <div class="resume-actions">
+          <button class="btn-resume btn-resume-primary" onclick="resumeQuiz()">繼續作答 →</button>
+          <button class="btn-resume btn-resume-ghost" onclick="discardProgress()">重新開始</button>
+        </div>
+      </div>
+
+      <div class="start-cta">
+        <h2>開始您的濕氣體質檢測</h2>
+        <p>本測驗共 20 道題目，約需 5 分鐘完成。<br>請根據近 2 週的實際感受誠實作答，系統將依《黃帝內經》理論提供個人化報告。</p>
+        <div class="quiz-stats">
+          <div class="stat-item">
+            <div class="stat-num">20</div>
+            <div class="stat-label">評估題目</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">4</div>
+            <div class="stat-label">評估維度</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5</div>
+            <div class="stat-label">濕氣等級</div>
+          </div>
+        </div>
+        <button id="startBtn" class="btn btn-gold" onclick="startQuiz()">
+          ✦ 開始檢測
+        </button>
+      </div>
+    </div>
+
+    <!-- ─── Quiz Screen ─── -->
+    <div id="quizScreen" style="display:none;">
+      <div class="quiz-section">
+        <div class="progress-bar-wrap">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+        <div class="progress-text">
+          <span id="progressLabel">第 1 題，共 20 題</span>
+          <span id="progressPct">0%</span>
+        </div>
+        <div id="questionContainer"><!-- Questions injected here --></div>
+        <div class="quiz-nav">
+          <button id="prevBtn" class="btn btn-outline" onclick="prevQuestion()" style="display:none;">← 上一題</button>
+          <button id="nextBtn" class="btn btn-primary" onclick="nextQuestion()" disabled>下一題 →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Result Screen ─── -->
+    <div id="resultScreen">
+      <div class="result-card" id="resultCard">
+        <div id="resultBadge" class="result-level-badge"></div>
+        <div class="result-score-ring">
+          <svg class="score-ring-svg" width="160" height="160" viewBox="0 0 160 160">
+            <circle class="score-ring-bg" cx="80" cy="80" r="68"></circle>
+            <circle id="scoreRingFill" class="score-ring-fill" cx="80" cy="80" r="68"
+              stroke-dasharray="427.26" stroke-dashoffset="427.26"></circle>
+          </svg>
+          <div class="score-ring-text">
+            <div id="scoreNumber" class="score-number">0</div>
+            <div class="score-label-sm">濕氣指數（%）</div>
+            <div id="scoreRawLabel" class="score-raw-label"></div>
+          </div>
+        </div>
+        <h2 id="resultTitle" class="result-level-title"></h2>
+        <p id="resultSubtitle" class="result-level-subtitle"></p>
+        <div id="resultQuote" class="result-quote"></div>
+      </div>
+
+      <!-- Symptom Tags -->
+      <div class="analysis-section">
+        <div class="section-title">✦ 您的症狀分析</div>
+        <p class="symptom-caption">🟡 金色高亮 = 症狀明顯（選擇「經常」或「幾乎每天」）　　⊘ 灰色刪除線 = 症狀不顯著</p>
+        <div id="symptomTags" class="symptom-tags"></div>
+      </div>
+
+      <!-- Dimension Bars -->
+      <div class="analysis-section">
+        <div class="section-title">✦ 四維度評估</div>
+        <div id="dimensionBars" class="dimensions-grid"></div>
+      </div>
+
+      <!-- Advice Cards -->
+      <div class="analysis-section">
+        <div class="section-title">✦ 個人化養生建議</div>
+        <div id="adviceCards" class="advice-grid"></div>
+      </div>
+
+      <!-- Disclaimer -->
+      <div class="medical-disclaimer">
+        ⚠️ 本測驗依據《黃帝內經》傳統理論設計，僅供參考與健康意識提升，<br>
+        不能替代專業中醫師診斷。如有身體不適，請諮詢合格醫療人員。
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-outline" onclick="restartQuiz()">↺ 重新測驗</button>
+        <button class="btn btn-gold" onclick="shareResults()">分享結果 ✦</button>
+      </div>
+    </div>
+  </div><!-- /app-container -->
+
+  <script>
+    // ─────────────────────────────────────────────
+    // QUIZ DATA – 20 questions, 4 dimensions
+    // ─────────────────────────────────────────────
+    const DIMS = {
+      GI: '腸胃脾土',    // Gastro-intestinal / Spleen
+      BODY: '肢體經絡',  // Body/Limbs
+      MIND: '精神神志',  // Mental/Spirit
+      LOOK: '外形觀察',  // Appearance
+    };
+
+    const questions = [
+      // ── GI 腸胃脾土 ──
+      {
+        id: 1, dim: 'GI',
+        category: '腸胃・脾土',
+        text: '早晨起床後，您是否常感到口中黏膩、口苦，或有甜膩的異味？',
+        classical: '《素問・奇病論》：「有病口甘者……名曰脾癉。此五氣之溢也，名曰脾癉。夫五味入口，藏於胃，脾為之行其精氣。」',
+        score: 3,
+        options: ['從不如此', '偶爾（每月 1–3 次）', '經常（每週 2–3 次）', '幾乎每天都有']
+      },
+      {
+        id: 2, dim: 'GI',
+        category: '腸胃・脾土',
+        text: '您是否容易腹脹、消化不良，飯後常感悶脹不適？',
+        classical: '《靈樞・脹論》：「胃脹者，腹滿，胃脘痛，鼻聞焦臭，妨於食，大便難。」',
+        score: 3,
+        options: ['從不如此', '偶爾，短暫緩解', '較常發生，需休息', '頻繁且影響日常生活']
+      },
+      {
+        id: 3, dim: 'GI',
+        category: '腸胃・脾土',
+        text: '您的大便是否經常黏稠、不成形，或排便後感覺沒有完全排乾淨？',
+        classical: '《素問・太陰陽明論》：「今脾病，不能為胃行其津液，四肢不得稟水穀氣……此皆稟氣於胃。」',
+        score: 3,
+        options: ['大便正常成形', '偶爾偏軟或黏稠', '常常黏膩不成形', '幾乎每次都如此']
+      },
+      {
+        id: 4, dim: 'GI',
+        category: '腸胃・脾土',
+        text: '您是否食慾不振、怕吃油膩食物，或總覺得對食物提不起勁？',
+        classical: '《素問・痺論》：「飲食自倍，腸胃乃傷。」脾運化失常，則食慾減退。',
+        score: 2,
+        options: ['食慾良好，不挑食', '偶爾食慾不佳', '經常不想吃東西', '幾乎沒有食慾']
+      },
+      {
+        id: 5, dim: 'GI',
+        category: '腸胃・脾土',
+        text: '您是否常常感到胃部有水聲（腸鳴），或明顯感覺胃中有積水？',
+        classical: '《靈樞・師傳》：「腸中寒，則腸鳴飧泄；胃中寒，則腹脹。」',
+        score: 2,
+        options: ['不曾有此感覺', '偶爾聽到', '上午/飯前常有', '幾乎整天都有']
+      },
+
+      // ── BODY 肢體經絡 ──
+      {
+        id: 6, dim: 'BODY',
+        category: '肢體・經絡',
+        text: '您是否常感覺四肢沉重、酸懶，好像有東西壓著，即使沒做什麼也覺得累？',
+        classical: '《素問・痺論》：「風寒濕三氣雜至，合而為痺也……濕氣勝者為著痺也。」著痺即濕重所致之沉重感。',
+        score: 3,
+        options: ['身體輕盈有活力', '偶爾疲勞但很快好轉', '常常沉重，休息也難緩解', '嚴重到影響日常活動']
+      },
+      {
+        id: 7, dim: 'BODY',
+        category: '肢體・經絡',
+        text: '您的關節是否容易酸痛、僵硬，特別是在陰雨天或潮濕環境中加重？',
+        classical: '《素問・痺論》：「濕氣勝者為著痺也……在骨則重，在脈則血凝而不流，在筋則屈不伸，在肉則不仁，在皮則寒。」',
+        score: 3,
+        options: ['關節靈活，無不適', '天氣變化時偶爾不適', '陰雨天明顯加重', '無論天氣如何都持續酸痛']
+      },
+      {
+        id: 8, dim: 'BODY',
+        category: '肢體・經絡',
+        text: '您是否容易水腫，特別是腳踝、小腿、眼皮，早晨起床後尤為明顯？',
+        classical: '《靈樞・水脹》：「水始起也，目窠上微腫，如新臥起之狀，其頸脈動，時欬，陰股間寒，足脛腫，腹乃大，其水已成矣。」',
+        score: 3,
+        options: ['從不水腫', '偶爾眼皮微腫', '腳踝常有水腫', '明顯全身性水腫']
+      },
+      {
+        id: 9, dim: 'BODY',
+        category: '肢體・經絡',
+        text: '您的皮膚是否容易出油、毛孔粗大，或常出現濕疹、皮膚癢？',
+        classical: '《素問・至真要大論》：「諸濕腫滿，皆屬於脾。」濕邪外溢肌膚則現各類皮膚問題。',
+        score: 2,
+        options: ['皮膚狀況良好', '偶爾出油或輕微癢感', '常有油光、毛孔粗大', '濕疹或持續皮膚問題']
+      },
+      {
+        id: 10, dim: 'BODY',
+        category: '肢體・經絡',
+        text: '您是否容易多汗，但汗出後並不感覺舒暢，反而更黏膩不適？',
+        classical: '《素問・生氣通天論》：「汗出偏沮，使人偏枯。」濕熱內盛則汗多而黏。',
+        score: 2,
+        options: ['出汗正常且感覺舒暢', '容易出汗，偶有黏感', '常常大量出汗且黏膩', '幾乎持續出汗，非常不適']
+      },
+
+      // ── MIND 精神神志 ──
+      {
+        id: 11, dim: 'MIND',
+        category: '精神・神志',
+        text: '您是否經常感到昏昏沉沉、頭腦不清晰，好像腦袋裡有棉花？',
+        classical: '《素問・通評虛實論》：「頭痛耳鳴，九竅不利，腸胃之所生也。」脾胃濕困，清陽不升。',
+        score: 3,
+        options: ['精神清明，思維敏銳', '偶爾頭昏但很快恢復', '常常頭腦不清，反應遲鈍', '幾乎整日昏沉，難以集中']
+      },
+      {
+        id: 12, dim: 'MIND',
+        category: '精神・神志',
+        text: '即使睡了足夠時間，醒來您是否仍感覺疲倦、睡不夠，精力難以恢復？',
+        classical: '《靈樞・邪客》：「今厥氣客於五藏六府，則衛氣獨衛其外……不得入於陰。」濕邪擾神，睡眠品質差。',
+        score: 3,
+        options: ['睡醒後精力充沛', '有時起床稍累，活動後好轉', '常常越睡越累', '幾乎每天睡醒都覺得沒睡夠']
+      },
+      {
+        id: 13, dim: 'MIND',
+        category: '精神・神志',
+        text: '您是否容易感到情緒低落、鬱悶、懶得說話，或對事物缺乏動力？',
+        classical: '《素問・六節藏象論》：「脾、胃……其充在肌，其華在唇四白。」脾氣虛則人懶言、少氣。',
+        score: 2,
+        options: ['情緒穩定，充滿動力', '偶爾情緒低落', '常常懶散鬱悶', '持續低落，缺乏動力']
+      },
+      {
+        id: 14, dim: 'MIND',
+        category: '精神・神志',
+        text: '您是否容易頭重頭痛，特別是頭頂或前額有沉重的壓迫感？',
+        classical: '《素問・生氣通天論》：「因於濕，首如裹，濕熱不攘，大筋緛短，小筋弛長，緛短為拘，弛長為痿。」',
+        score: 3,
+        options: ['幾乎不頭痛', '偶爾輕微頭痛', '常有頭重如戴帽感', '幾乎每天頭沉重疼痛']
+      },
+      {
+        id: 15, dim: 'MIND',
+        category: '精神・神志',
+        text: '您的睡眠是否常有多夢、夢境雜亂，且容易從夢中驚醒？',
+        classical: '《靈樞・淫邪發夢》：「陰氣盛則夢涉大水而恐懼，陽氣盛則夢大火而燔焫。」濕邪擾亂神志則多夢。',
+        score: 2,
+        options: ['睡眠深沉，幾乎不做夢', '偶爾做夢，不影響休息', '常常多夢，睡眠品質差', '夢境頻繁，常常驚醒']
+      },
+
+      // ── LOOK 外形觀察 ──
+      {
+        id: 16, dim: 'LOOK',
+        category: '外形・觀察',
+        text: '觀察您的舌頭：舌苔是否厚膩、白色或黃色，舌體是否有齒痕或舌苔滑膩？',
+        classical: '《素問・脈要精微論》：「舌為心之苗。」中醫觀舌苔察濕邪，厚膩苔為濕濁內盛之象。',
+        score: 4,
+        options: ['舌苔薄白，舌體淡紅正常', '舌苔稍厚，邊緣有輕微齒痕', '舌苔明顯厚膩，有齒痕', '舌苔厚黃膩，齒痕明顯，舌體胖大']
+      },
+      {
+        id: 17, dim: 'LOOK',
+        category: '外形・觀察',
+        text: '您的面色是否偏黃、暗沉、無光澤，或臉部容易出現浮腫感？',
+        classical: '《靈樞・五色》：「脾合肉，其榮唇也。」脾濕則面黃無華，肌膚失養。',
+        score: 3,
+        options: ['面色紅潤有光澤', '偶爾稍顯疲態', '常常面黃暗沉', '面色萎黃、浮腫明顯']
+      },
+      {
+        id: 18, dim: 'LOOK',
+        category: '外形・觀察',
+        text: '您的體型是否偏向肥胖，特別是腹部容易堆積，且即使控制飲食也難以減重？',
+        classical: '《靈樞・衛氣失常》：「人有肥、有膏、有肉。」濕盛之人多體型肥胖，所謂「肥人多濕」。',
+        score: 2,
+        options: ['體型正常，體重穩定', '略有多餘，容易控制', '腹部脂肪多，難以減重', '明顯肥胖，尤其腹部']
+      },
+      {
+        id: 19, dim: 'LOOK',
+        category: '外形・觀察',
+        text: '您的頭髮或頭皮是否容易出油，頭皮屑多，或頭髮缺乏光澤？',
+        classical: '中醫認為髮為血之餘，脾濕影響血的化生及輸布，導致髮失所養，油脂分泌異常。',
+        score: 2,
+        options: ['頭髮健康有光澤', '偶爾出油或少量頭皮屑', '頭皮常油膩或頭皮屑多', '嚴重油頭，頭皮問題明顯']
+      },
+      {
+        id: 20, dim: 'LOOK',
+        category: '外形・觀察',
+        text: '您的小便是否偏黃混濁，或有異味？女性是否有白帶增多、偏黃的情況？',
+        classical: '《靈樞・五癃津液別》：「天寒衣薄則為溺與氣，天熱衣厚則為汗……陰陽不和，則使液溢而下流於陰。」',
+        score: 3,
+        options: ['小便清澈，無異常', '偶爾偏黃，多喝水後改善', '常常偏黃有味，飲水後仍持續', '顏色深黃混濁，有異味或白帶異常']
+      }
+    ];
+
+    // ─────────────────────────────────────────────
+    // LEVELS
+    // ─────────────────────────────────────────────
+    const LEVELS = [
+      {
+        name: '清爽無濕', emoji: '✨',
+        range: [0, 20],
+        color: '#4ade80', ring: '#4ade80', badge: 'rgba(74,222,128,0.15)', badgeBorder: 'rgba(74,222,128,0.4)',
+        subtitle: '您的體內濕氣甚輕，氣血流通順暢',
+        quote: '《素問・上古天真論》：「虛邪賊風，避之有時，恬淡虛無，真氣從之，精神內守，病安從來。」',
+        description: '恭喜！您目前的濕氣狀況良好，說明脾胃功能正常，氣血運行通暢。'
+      },
+      {
+        name: '輕度積濕', emoji: '🌿',
+        range: [21, 40],
+        color: '#86efac', ring: '#86efac', badge: 'rgba(134,239,172,0.15)', badgeBorder: 'rgba(134,239,172,0.4)',
+        subtitle: '脾氣稍顯疲乏，濕氣初現徵兆',
+        quote: '《素問・四氣調神大論》：「聖人不治已病治未病，不治已亂治未亂。」',
+        description: '您有些許濕氣初現的跡象，屬於較輕微的程度，適當調整生活習慣即可改善。'
+      },
+      {
+        name: '中度濕困', emoji: '💧',
+        range: [41, 60],
+        color: '#fbbf24', ring: '#fbbf24', badge: 'rgba(251,191,36,0.15)', badgeBorder: 'rgba(251,191,36,0.4)',
+        subtitle: '濕邪困脾，需積極調理',
+        quote: '《素問・痺論》：「濕氣勝者為著痺也……肌膚不仁，發為肉痺。」',
+        description: '您體內已有不少濕氣積聚，建議認真調整飲食、作息，並可尋求中醫師協助。'
+      },
+      {
+        name: '重度濕盛', emoji: '🌊',
+        range: [61, 80],
+        color: '#f97316', ring: '#f97316', badge: 'rgba(249,115,22,0.15)', badgeBorder: 'rgba(249,115,22,0.4)',
+        subtitle: '濕邪已傷脾腎，全身受累',
+        quote: '《靈樞・水脹》：「水始起也，目窠上微腫……腹乃大，其水已成矣。以手按其腹，隨手而起，如裹水之狀，此其候也。」',
+        description: '您體內濕氣較重，已影響到日常生活品質，建議儘快就醫，接受中醫系統性調理。'
+      },
+      {
+        name: '濕毒深侵', emoji: '⚠️',
+        range: [81, 100],
+        color: '#ef4444', ring: '#ef4444', badge: 'rgba(239,68,68,0.15)', badgeBorder: 'rgba(239,68,68,0.4)',
+        subtitle: '濕毒滯留，亟需專業診治',
+        quote: '《素問・湯液醪醴論》：「此五藏元真通暢，人即安和。客氣邪風，中人多死。」',
+        description: '您的濕氣症狀相當嚴重，強烈建議立即諮詢合格中醫師，進行專業診治與調理。'
+      }
+    ];
+
+    // ─────────────────────────────────────────────
+    // ADVICE DATA
+    // ─────────────────────────────────────────────
+    // ─── Acupoint Data ───────────────────────────
+    const ACUPOINTS = {
+      // 低分：3個保健穴（日常保養、預防為主）
+      low: [
+        {
+          name: '足三里', badge: '保健要穴', badgeColor: 'rgba(74,222,128,0.2)', badgeBorder: 'rgba(74,222,128,0.4)',
+          location: '膝蓋下方 3 寸（四橫指），脛骨外側旁開 1 指處',
+          tech: '拇指腹按揉，力道由輕漸重，以穴位有酸脹感為宜',
+          duration: '每側 3–5 分鐘，每日 1–2 次',
+          benefit: '補脾益氣、增強免疫、預防濕邪入侵'
+        },
+        {
+          name: '太白', badge: '脾經原穴', badgeColor: 'rgba(74,222,128,0.2)', badgeBorder: 'rgba(74,222,128,0.4)',
+          location: '足內側，第一蹠骨小頭後下方，赤白肉際凹陷處',
+          tech: '拇指指尖點按，或以指節滾揉',
+          duration: '每側 3–5 分鐘，每日 1–2 次',
+          benefit: '健脾利濕、和胃助運，為補脾第一要穴'
+        },
+        {
+          name: '氣海', badge: '任脈', badgeColor: 'rgba(74,222,128,0.2)', badgeBorder: 'rgba(74,222,128,0.4)',
+          location: '肚臍下方 1.5 寸（約兩橫指）',
+          tech: '掌心順時針方向輕柔揉按，保持腹部放鬆',
+          duration: '每次 5–10 分鐘，每日 1 次',
+          benefit: '補元氣、益腎陽，增強人體抗濕能力'
+        }
+      ],
+      // 中低分：3個穴位（輕度積濕 21–40%，健脾為主）
+      medium_low: [
+        {
+          name: '足三里', badge: '健脾首穴', badgeColor: 'rgba(134,239,172,0.2)', badgeBorder: 'rgba(134,239,172,0.5)',
+          location: '膝蓋下方 3 寸（四橫指），脛骨外側旁開 1 指處',
+          tech: '拇指腹按揉，力道由輕漸重，以穴位有酸脹感為宜',
+          duration: '每側 3–5 分鐘，每日 1–2 次',
+          benefit: '補脾益胃、化濕健脾，初期濕氣調理的首選穴'
+        },
+        {
+          name: '公孫', badge: '脾絡穴', badgeColor: 'rgba(134,239,172,0.2)', badgeBorder: 'rgba(134,239,172,0.5)',
+          location: '足内側，第一蹠骨基底前下方凹陷處',
+          tech: '拇指指尖點按，在穴位凹陷處緩慢畫小圓',
+          duration: '每側 3–5 分鐘，每日 1 次',
+          benefit: '健脾和胃、化濕降濁，改善食慾不振與腹脹腹悶'
+        },
+        {
+          name: '太白', badge: '脾經原穴', badgeColor: 'rgba(134,239,172,0.2)', badgeBorder: 'rgba(134,239,172,0.5)',
+          location: '足內側，第一蹠骨小頭後下方，赤白肉際凹陷處',
+          tech: '拇指指尖點按，力道適中，以穴位酸脹感為宜',
+          duration: '每側 3–5 分鐘，每日 1–2 次',
+          benefit: '健脾化濕、消化谷物，跟足三里配合健脾加倍'
+        }
+      ],
+      // 中高分：4個穴位（中度濕困 41–60%，積極化濕）
+      medium_high: [
+        {
+          name: '陰陵泉', badge: '祛濕首穴', badgeColor: 'rgba(251,191,36,0.2)', badgeBorder: 'rgba(251,191,36,0.5)',
+          location: '小腿內側，脛骨內側髁後下方凹陷處',
+          tech: '拇指用力垂直按揉，以明顯脹痛感為準，力道逐漸加深',
+          duration: '每側 5 分鐘，每日 2 次',
+          benefit: '健脾化濕、利水消腫，為祛除體內濕氣的首選穴'
+        },
+        {
+          name: '豐隆', badge: '化痰祛濕', badgeColor: 'rgba(251,191,36,0.2)', badgeBorder: 'rgba(251,191,36,0.5)',
+          location: '小腿外側，外踝尖上 8 寸，脛骨前緣外二橫指',
+          tech: '拇指指腹按揉，可畫小圓圈施力，以穴位有反應為宜',
+          duration: '每側 3–5 分鐘，每日 1–2 次',
+          benefit: '化痰除濕、通腑降濁，改善頭重頭昏與痰濕困脾問題'
+        },
+        {
+          name: '三陰交', badge: '脾肝腎', badgeColor: 'rgba(251,191,36,0.2)', badgeBorder: 'rgba(251,191,36,0.5)',
+          location: '內踝尖上 3 寸（四橫指），脛骨內側緣後方',
+          tech: '拇指端垂直按揉，以酸麻脹感為宜； ⚠️ 孕婦禁用',
+          duration: '每側 3–5 分鐘，每日 1 次',
+          benefit: '健脾利濕、調肝補腎，改善睡眠差、情緒低落'
+        },
+        {
+          name: '水道', badge: '通調水液', badgeColor: 'rgba(251,191,36,0.2)', badgeBorder: 'rgba(251,191,36,0.5)',
+          location: '腹部，肚臍下 3 寸（四橫指），旁開 2 寸（臍兩側各三橫指）',
+          tech: '食中二指並攏按揉，由輕漸重，以腹部有酸脹溫熱感為宜',
+          duration: '每日 1–2 次，每次 3–5 分鐘',
+          benefit: '通調三焦水道、促進水濕下行，對全身水腫及小便不利有佳效'
+        }
+      ],
+      // 高分：4個按摩穴（重度濕邪、配合專業治療）
+      high: [
+        {
+          name: '陰陵泉', badge: '利水第一', badgeColor: 'rgba(239,68,68,0.15)', badgeBorder: 'rgba(239,68,68,0.4)',
+          location: '小腿內側，脛骨內側髁後下方凹陷處',
+          tech: '拇指指腹深壓按揉，力道要足，以酸脹麻感向下傳導為佳',
+          duration: '每側 5–8 分鐘，每日 2–3 次',
+          benefit: '重度利水祛濕、通調水道，為高度濕邪首要按摩穴'
+        },
+        {
+          name: '天樞', badge: '腸胃要穴', badgeColor: 'rgba(239,68,68,0.15)', badgeBorder: 'rgba(239,68,68,0.4)',
+          location: '肚臍旁開兩側各 2 寸（三橫指）',
+          tech: '雙手食中二指同時按揉兩側天樞，逐漸加深至有酸脹感',
+          duration: '每次 5 分鐘，每日 2 次',
+          benefit: '調腸理氣、排除腹腔濕濁，改善大便黏膩腹脹'
+        },
+        {
+          name: '三陰交', badge: '脾肝腎', badgeColor: 'rgba(239,68,68,0.15)', badgeBorder: 'rgba(239,68,68,0.4)',
+          location: '內踝尖上 3 寸（四橫指），脛骨內側緣後方',
+          tech: '拇指端重力點按，可搭配腹部按摩同步進行；⚠️ 孕婦禁用',
+          duration: '每側 5 分鐘，每日 2–3 次',
+          benefit: '健脾利濕、調補三臟，為重度濕氣全面調理關鍵穴'
+        },
+        {
+          name: '復溜', badge: '補腎利水', badgeColor: 'rgba(239,68,68,0.15)', badgeBorder: 'rgba(239,68,68,0.4)',
+          location: '內踝尖上 2 寸，跟腱前緣',
+          tech: '拇指指腹按揉，力道中等，以穴位溫熱或有酸脹感為宜',
+          duration: '每側 3–5 分鐘，每日 1–2 次',
+          benefit: '補腎固本、利水消腫，配合陰陵泉使用效果加倍'
+        }
+      ]
+    };
+
+    const ADVICE_SETS = {
+      low: [
+        {
+          icon: '🌱', iconBg: 'rgba(74,222,128,0.15)', title: '日常保養建議',
+          content: '<ul><li>保持規律運動，每週至少 150 分鐘有氧活動</li><li>飲食均衡，少吃精製糖和過度加工食品</li><li>保持良好睡眠品質，盡量 11 點前入睡</li><li>保持居家通風，避免長期處於潮濕環境</li></ul>',
+          ref: '《素問・上古天真論》：「飲食有節，起居有常，不妄作勞，故能形與神俱。」'
+        },
+        {
+          icon: '💠', iconBg: 'rgba(74,222,128,0.15)', title: '保健穴位（日常預防）',
+          isAcupoint: true, acupointKey: 'low',
+          images: ['img/outer-leg.png', 'img/abdomen.png'],
+          ref: '《素問・異法方宜論》：「其治宜導引按蹻。」按蹻即按摩穴位之法。'
+        }
+      ],
+      medium_low: [
+        {
+          icon: '🌿', iconBg: 'rgba(134,239,172,0.12)', title: '初步飲食調整',
+          content: '<ul><li>少吃生冷食物（冰品、沙拉），以免加重脾胃負擔</li><li>可適量加入薏仁、赤豆、山藥，對身體有輕度祛濕效果</li><li>早餐建議喝熱粥，不建議餐前喝冷飲</li><li>每餐 8 分飽，不暴飲暴食，睡前 2 小時不吃宵夜</li></ul>',
+          ref: '《素問・藏氣法時論》：「五穀為養，五果為助，五畜為益，五菜為充。」'
+        },
+        {
+          icon: '💠', iconBg: 'rgba(134,239,172,0.12)', title: '穴位保健（輕度積濕）',
+          isAcupoint: true, acupointKey: 'medium_low',
+          images: ['img/foot.png', 'img/outer-leg.png'],
+          ref: '《素問・異法方宜論》：「其治宜導引按蹻。」按蹻即按摩穴位之法。'
+        }
+      ],
+      medium_high: [
+        {
+          icon: '🍵', iconBg: 'rgba(251,191,36,0.15)', title: '積極祛濕飲食',
+          content: '<ul><li>嚴格避免生冷、甜食、油膩食物，戒酒為佳</li><li>每日可煮薏仁赤豆湯（薏仁 30g＋赤豆 20g），祛濕效果顯著</li><li>早餐可喝薑棗茶（生薑 3 片＋紅棗 3 顆）或陳皮茶，溫中化濕</li><li>設定 7 分飽原則，晚上 9 點後不進食，避免飲食傷脾</li></ul>',
+          ref: '《素問・痺論》：「飲食自倍，腸胃乃傷。」'
+        },
+        {
+          icon: '🧘', iconBg: 'rgba(26,107,74,0.15)', title: '運動與生活調整',
+          content: '<ul><li>每日快走、太極或八段錦 30 分鐘，讓身體微微出汗以排濕</li><li>少坐多動，久坐每 1 小時必須起身活動 5 分鐘</li><li>居家保持通風乾燥，可使用除濕機將室內濕度控制在 55% 以下</li><li>避免夜晚洗頭、濕髮入睡，洗浴後注意保暖避風</li></ul>',
+          ref: '《素問・陰陽應象大論》：「清陽出上竅，濁陰出下竅……清陽發腠理，濁陰走五藏。」'
+        },
+        {
+          icon: '💠', iconBg: 'rgba(201,168,76,0.12)', title: '穴位保健（中度濕困）',
+          isAcupoint: true, acupointKey: 'medium_high',
+          images: ['img/inner-leg.png', 'img/outer-leg.png'],
+          ref: '《靈樞・九鍼十二原》：「欲以微鍼通其經脈，調其血氣，營其逆順，出入之會。」'
+        }
+      ],
+
+      high: [
+        {
+          icon: '🍵', iconBg: 'rgba(249,115,22,0.2)', title: '嚴格飲食控制',
+          content: '<ul><li>完全戒除生冷食物、冰品、甜食至少 3 個月</li><li>每天服用薏仁赤豆湯或茯苓芡實粥</li><li>避免酒精、乳製品、精製麵粉製品</li><li>三餐定時，避免暴飲暴食，7 分飽即止</li></ul>',
+          ref: '《素問・痺論》：「飲食自倍，腸胃乃傷。」'
+        },
+        {
+          icon: '🌿', iconBg: 'rgba(26,107,74,0.2)', title: '生活環境調整',
+          content: '<ul><li>居家保持乾燥通風，使用除濕機控制濕度 50% 以下</li><li>睡前泡腳（加薑片、艾葉）溫通經絡，驅散寒濕</li><li>避免夜晚洗頭、濕髮入睡</li><li>少坐多動，避免久坐，定時起身活動</li></ul>',
+          ref: '《素問・陰陽應象大論》：「清陽出上竅，濁陰出下竅……清陽發腠理，濁陰走五藏。」'
+        },
+        {
+          icon: '💠', iconBg: 'rgba(239,68,68,0.12)', title: '急救穴位（重度濕邪）',
+          isAcupoint: true, acupointKey: 'high',
+          images: ['img/inner-leg.png', 'img/abdomen.png'],
+          ref: '《靈樞・九鍼十二原》：「欲以微鍼通其經脈，調其血氣，營其逆順，出入之會。」'
+        },
+        {
+          icon: '🏥', iconBg: 'rgba(239,68,68,0.15)', title: '建議就醫診治',
+          content: '<ul><li>尋求合格中醫師診斷，確認體質類型</li><li>可考慮中藥調理（如二陳湯、平胃散、五苓散等）</li><li>配合專業推拿師進行系統性穴位按摩療程</li><li>排除是否有相關疾病（如甲狀腺、腎臟、心臟問題）</li></ul>',
+          ref: '《素問・移精變氣論》：「毒藥治其內，鍼石治其外。」'
+        }
+      ]
+    };
+
+    // ─────────────────────────────────────────────
+    // SYMPTOM TAGS
+    // ─────────────────────────────────────────────
+    const ALL_SYMPTOMS = [
+      '口中黏膩', '腹脹悶', '大便黏膩', '食慾不振', '腸鳴水聲',
+      '四肢沉重', '關節酸痛', '水腫', '皮膚出油', '黏膩多汗',
+      '頭腦昏沉', '睡醒疲憊', '情緒低落', '頭重如裹', '睡眠多夢',
+      '舌苔厚膩', '面色黃暗', '腹部肥胖', '頭皮油膩', '小便偏黃'
+    ];
+
+    // ─────────────────────────────────────────────
+    // APP STATE
+    // ─────────────────────────────────────────────
+    let currentQuestion = 0;
+    let answers = new Array(questions.length).fill(null);
+    let totalScore = 0;
+    let scorePercent = 0;   // 全域百分比，供 shareResults 使用
+    let dimScores = { GI: 0, BODY: 0, MIND: 0, LOOK: 0 };
+
+    // ─────────────────────────────────────────────
+    // INIT PARTICLES
+    // ─────────────────────────────────────────────
+    function initParticles() {
+      for (let i = 0; i < 15; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 4 + 1;
+        const x = Math.random() * 100;
+        const dur = Math.random() * 20 + 15;
+        const delay = Math.random() * 20;
+        const isGold = Math.random() > 0.7;
+        p.style.cssText = `
+          width:${size}px; height:${size}px; left:${x}%;
+          background:${isGold ? 'rgba(201,168,76,0.5)' : 'rgba(26,107,74,0.4)'};
+          animation-duration:${dur}s; animation-delay:-${delay}s;
+        `;
+        document.body.appendChild(p);
+      }
+    }
+
+    // ─────────────────────────────────────────────
+    // QUIZ FLOW
+    // ─────────────────────────────────────────────
+    function startQuiz() {
+      document.getElementById('startScreen').style.display = 'none';
+      document.getElementById('quizScreen').style.display = 'block';
+      renderQuestion(0);
+    }
+
+    function renderQuestion(idx) {
+      const q = questions[idx];
+      const total = questions.length;
+      const pct = Math.round((idx / total) * 100);
+
+      document.getElementById('progressBar').style.width = pct + '%';
+      document.getElementById('progressLabel').textContent = `第 ${idx + 1} 題，共 ${total} 題`;
+      document.getElementById('progressPct').textContent = pct + '%';
+
+      const container = document.getElementById('questionContainer');
+      container.innerHTML = `
+        <div class="question-card active" id="qcard-${idx}">
+          <div class="question-category">◆ ${q.category}</div>
+          <p class="question-text">${q.text}</p>
+          ${q.classical ? `<p class="question-classical">${q.classical}</p>` : ''}
+          <div class="options-grid">
+            ${q.options.map((opt, i) => `
+              <button class="option-btn ${answers[idx] === i ? 'selected' : ''}"
+                id="opt-${idx}-${i}"
+                onclick="selectOption(${idx}, ${i})"
+                data-q="${idx}" data-i="${i}">
+                <span class="option-indicator">${['甲','乙','丙','丁'][i]}</span>
+                <span class="option-label">${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      updateNavButtons(idx);
+    }
+
+    function selectOption(qIdx, optIdx) {
+      answers[qIdx] = optIdx;
+      document.querySelectorAll(`[data-q="${qIdx}"]`).forEach(b => b.classList.remove('selected'));
+      document.getElementById(`opt-${qIdx}-${optIdx}`).classList.add('selected');
+      updateNavButtons(qIdx);
+
+      // Save progress to localStorage
+      saveProgress();
+
+      // Auto advance after short delay
+      if (qIdx < questions.length - 1) {
+        setTimeout(() => nextQuestion(), 600);
+      } else {
+        document.getElementById('nextBtn').textContent = '查看結果 →';
+        document.getElementById('nextBtn').classList.remove('btn-primary');
+        document.getElementById('nextBtn').classList.add('btn-gold');
+      }
+    }
+
+    function updateNavButtons(idx) {
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      prevBtn.style.display = idx > 0 ? 'inline-flex' : 'none';
+      nextBtn.disabled = answers[idx] === null;
+      if (idx === questions.length - 1 && answers[idx] !== null) {
+        nextBtn.textContent = '查看結果 →';
+        nextBtn.classList.remove('btn-primary');
+        nextBtn.classList.add('btn-gold');
+      } else {
+        nextBtn.textContent = '下一題 →';
+        nextBtn.classList.add('btn-primary');
+        nextBtn.classList.remove('btn-gold');
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion(currentQuestion);
+      }
+    }
+
+    function nextQuestion() {
+      if (answers[currentQuestion] === null) return;
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        renderQuestion(currentQuestion);
+      } else {
+        calculateResults();
+      }
+    }
+
+    // ─────────────────────────────────────────────
+    // CALCULATE & RENDER RESULTS
+    // ─────────────────────────────────────────────
+    function calculateResults() {
+      // Clear localStorage once completed
+      localStorage.removeItem('yvonne_quiz_progress');
+
+      totalScore = 0;
+      dimScores = { GI: 0, BODY: 0, MIND: 0, LOOK: 0 };
+      const dimMax = { GI: 0, BODY: 0, MIND: 0, LOOK: 0 };
+
+      questions.forEach((q, i) => {
+        const ansIdx = answers[i] !== null ? answers[i] : 0;  // fix: null ≠ 甲(0)
+        const pts = Math.round((ansIdx / 3) * q.score);
+        totalScore += pts;
+        dimScores[q.dim] += pts;
+        dimMax[q.dim] += q.score;
+      });
+
+      // Find level（使用百分比對應等級，與圓環顯示一致）
+      const maxTotal = questions.reduce((s, q) => s + q.score, 0);
+      scorePercent = Math.round((totalScore / maxTotal) * 100);
+      const level = LEVELS.find(l => scorePercent >= l.range[0] && scorePercent <= l.range[1]) || LEVELS[4];
+
+      // Hide quiz, show result
+      document.getElementById('quizScreen').style.display = 'none';
+      const rs = document.getElementById('resultScreen');
+      rs.style.display = 'block';
+      rs.classList.add('visible');
+
+      // Badge
+      const badge = document.getElementById('resultBadge');
+      badge.textContent = `${level.emoji} ${level.name}`;
+      badge.style.background = level.badge;
+      badge.style.border = `1px solid ${level.badgeBorder}`;
+      badge.style.color = level.color;
+
+      // Ring
+      const ring = document.getElementById('scoreRingFill');
+      ring.style.stroke = level.ring;
+      const circumference = 2 * Math.PI * 68;
+      setTimeout(() => {
+        ring.style.strokeDashoffset = circumference * (1 - scorePercent / 100);
+      }, 300);
+
+      // Score counter
+      animateCounter(document.getElementById('scoreNumber'), 0, scorePercent, 1500);
+      // 顯示原始分補充說明
+      document.getElementById('scoreRawLabel').textContent = `原始分 ${totalScore} / ${maxTotal}`;
+
+      document.getElementById('resultTitle').textContent = level.name;
+      document.getElementById('resultTitle').style.color = level.color;
+      document.getElementById('resultSubtitle').textContent = level.subtitle;
+      document.getElementById('resultQuote').innerHTML = level.quote;
+
+      // Render level description (was defined but never displayed)
+      let descEl = document.getElementById('resultDescription');
+      if (!descEl) {
+        descEl = document.createElement('p');
+        descEl.id = 'resultDescription';
+        descEl.style.cssText = 'font-size:0.88rem;color:rgba(232,228,217,0.75);line-height:1.8;margin-top:16px;';
+        document.getElementById('resultQuote').insertAdjacentElement('afterend', descEl);
+      }
+      descEl.textContent = level.description;
+
+      // Symptom Tags
+      renderSymptomTags();
+
+      // Dimension Bars
+      renderDimensionBars(dimScores, dimMax);
+
+      // Advice
+      renderAdvice(scorePercent);
+
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function animateCounter(el, from, to, duration) {
+      const start = performance.now();
+      function update(time) {
+        const elapsed = time - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.round(from + (to - from) * eased);
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    function renderSymptomTags() {
+      const container = document.getElementById('symptomTags');
+      container.innerHTML = '';
+      ALL_SYMPTOMS.forEach((sym, i) => {
+        const ansIdx = answers[i] !== null ? answers[i] : 0;  // fix: null ≠ 甲(0)
+        const isActive = ansIdx >= 2;
+        const tag = document.createElement('span');
+        tag.className = `symptom-tag ${isActive ? 'active' : 'inactive'}`;
+        tag.textContent = sym;
+        // Tooltip: show which question this tag maps to
+        const optLabels = ['甲', '乙', '丙', '丁'];
+        tag.title = `第 ${i + 1} 題（${questions[i].category}）\n您選擇了：${optLabels[ansIdx]}、${questions[i].options[ansIdx]}`;
+        container.appendChild(tag);
+      });
+    }
+
+    function renderDimensionBars(scores, maxes) {
+      const container = document.getElementById('dimensionBars');
+      const dims = [
+        { key: 'GI', name: '腸胃脾土', icon: '🫃', color: 'linear-gradient(90deg, #4ade80, #1a6b4a)' },
+        { key: 'BODY', name: '肢體經絡', icon: '💪', color: 'linear-gradient(90deg, #60a5fa, #1d4ed8)' },
+        { key: 'MIND', name: '精神神志', icon: '🧠', color: 'linear-gradient(90deg, #c084fc, #7c3aed)' },
+        { key: 'LOOK', name: '外形觀察', icon: '👁', color: 'linear-gradient(90deg, #fbbf24, #c9a84c)' },
+      ];
+
+      container.innerHTML = dims.map(d => {
+        const pct = maxes[d.key] ? Math.round((scores[d.key] / maxes[d.key]) * 100) : 0;
+        return `
+          <div class="dimension-item">
+            <div class="dimension-header">
+              <span class="dimension-name"><span class="dim-icon">${d.icon}</span>${d.name}</span>
+              <span class="dimension-score">${pct}%</span>
+            </div>
+            <div class="dim-bar-track">
+              <div class="dim-bar-fill" style="background:${d.color};" data-pct="${pct}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      setTimeout(() => {
+        document.querySelectorAll('.dim-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.pct + '%';
+        });
+      }, 400);
+    }
+
+    function renderAdvice(scorePercent) {
+      const container = document.getElementById('adviceCards');
+      let adviceList;
+      if (scorePercent <= 20)       adviceList = ADVICE_SETS.low;
+      else if (scorePercent <= 40)  adviceList = ADVICE_SETS.medium_low;
+      else if (scorePercent <= 60)  adviceList = ADVICE_SETS.medium_high;
+      else                          adviceList = ADVICE_SETS.high;
+
+      container.innerHTML = adviceList.map(a => {
+        if (a.isAcupoint) {
+          // ── 穴位卡片 ──
+          const points = ACUPOINTS[a.acupointKey] || [];
+          const pointsHtml = points.map(p => `
+            <div class="acupoint-item">
+              <div class="acupoint-badge" style="background:${p.badgeColor};border:1px solid ${p.badgeBorder};color:rgba(232,228,217,0.9)">${p.badge}</div>
+              <div class="acupoint-name"><span class="acupoint-dot"></span>${p.name}</div>
+              <div class="acupoint-meta">
+                <strong>📍 取穴：</strong>${p.location}<br>
+                <strong>🖐 操作：</strong>${p.tech}<br>
+                <strong>⏱ 頻率：</strong>${p.duration}<br>
+                <strong>✦ 功效：</strong>${p.benefit}
+              </div>
+            </div>
+          `).join('');
+          
+          let imgHtml = '';
+          if (a.images) {
+            imgHtml = a.images.map(imgSrc => `<img src="${imgSrc}" class="acupoint-diagram" onclick="expandImage(this.src)" alt="穴位示意圖">`).join('');
+          }
+
+          return `
+            <div class="advice-card">
+              <div class="advice-card-header">
+                <div class="advice-icon" style="background:${a.iconBg}">${a.icon}</div>
+                <div class="advice-title">${a.title}</div>
+              </div>
+              <div style="display:flex;gap:12px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px;">${imgHtml}</div>
+              <div class="acupoint-grid">${pointsHtml}</div>
+              ${a.ref ? `<div class="advice-classical-ref">📖 ${a.ref}</div>` : ''}
+            </div>
+          `;
+        }
+        // ── 一般建議卡片 ──
+        return `
+          <div class="advice-card">
+            <div class="advice-card-header">
+              <div class="advice-icon" style="background:${a.iconBg}">${a.icon}</div>
+              <div class="advice-title">${a.title}</div>
+            </div>
+            <div class="advice-content">${a.content}</div>
+            ${a.ref ? `<div class="advice-classical-ref">📖 ${a.ref}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function restartQuiz() {
+      currentQuestion = 0;
+      answers = new Array(questions.length).fill(null);
+      totalScore = 0;
+      scorePercent = 0;
+      dimScores = { GI: 0, BODY: 0, MIND: 0, LOOK: 0 };
+      localStorage.removeItem('yvonne_quiz_progress');
+
+      document.getElementById('resultScreen').style.display = 'none';
+      document.getElementById('resultScreen').classList.remove('visible');
+      document.getElementById('startScreen').style.display = 'block';
+      checkProgress(); // Re-check to hide banner explicitly
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const toast = document.createElement('div');
+      toast.className = 'share-toast';
+      toast.textContent = msg;
+      document.body.appendChild(toast);
+      setTimeout(() => toast.classList.add('show'), 10);
+      setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 400);
+      }, 3000);
+    }
+
+    function shareResults() {
+      const level = LEVELS.find(l => scorePercent >= l.range[0] && scorePercent <= l.range[1]) || LEVELS[4];
+      drawStoryPreview(level);
+    }
+
+    // ─── Canvas Story Preview & Share ───
+    function drawStoryPreview(level) {
+      const modal = document.createElement('div');
+      modal.className = 'story-modal';
+      modal.innerHTML = `
+        <button class="story-close" onclick="this.parentElement.remove()">×</button>
+        <canvas id="storyCanvas" width="1080" height="1920"></canvas>
+        <div class="story-modal-actions">
+          <button class="btn btn-primary" onclick="downloadStory()">📥 下載圖片</button>
+          <button class="btn btn-outline" id="webShareBtn">📲 系統分享</button>
+        </div>
+      `;
+      document.body.appendChild(modal);
+
+      const canvas = document.getElementById('storyCanvas');
+      const ctx = canvas.getContext('2d');
+      // Background base
+      ctx.fillStyle = '#0a1628';
+      ctx.fillRect(0, 0, 1080, 1920);
+      
+      const img = new Image();
+      img.crossOrigin = "anonymous";
+      img.onload = () => {
+        // Draw background cover vertically centered and scaled
+        const scale = Math.max(1080 / img.width, 1920 / img.height);
+        const x = (1080 / 2) - (img.width / 2) * scale;
+        const y = (1920 / 2) - (img.height / 2) * scale;
+        ctx.globalAlpha = 0.4; // Fade the background
+        ctx.drawImage(img, x, y, img.width * scale, img.height * scale);
+        ctx.globalAlpha = 1.0;
+        
+        // Gradient overlay
+        const grad = ctx.createLinearGradient(0, 0, 0, 1920);
+        grad.addColorStop(0, 'rgba(10,22,40,0.7)');
+        grad.addColorStop(1, 'rgba(5,13,26,0.95)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1080, 1920);
+        
+        ctx.textAlign = 'center';
+        
+        // Title
+        ctx.fillStyle = '#c9a84c';
+        ctx.font = 'bold 54px "Noto Sans TC", sans-serif';
+        ctx.fillText('黃帝內經・體內濕氣自我評估', 540, 300);
+
+        // Score Ring Background Art
+        ctx.beginPath();
+        ctx.arc(540, 800, 300, 0, 2 * Math.PI);
+        ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+        ctx.lineWidth = 16;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(540, 800, 300, -Math.PI/2, (-Math.PI/2) + (2 * Math.PI * (scorePercent/100)));
+        ctx.strokeStyle = level.color;
+        ctx.lineWidth = 16;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        
+        // Emoticon & Name
+        ctx.fillStyle = level.color;
+        ctx.font = 'bold 130px "Noto Serif TC", serif';
+        ctx.fillText(level.emoji + ' ' + level.name, 540, 750);
+        
+        ctx.fillStyle = '#f0ece0';
+        ctx.font = 'bold 120px "Noto Serif TC", serif';
+        ctx.fillText(scorePercent + '%', 540, 920);
+        
+        ctx.fillStyle = '#a0aab5';
+        ctx.font = '48px "Noto Sans TC", sans-serif';
+        ctx.fillText(level.subtitle, 540, 1300);
+        
+        // Quote Box
+        ctx.fillStyle = 'rgba(201,168,76,0.1)';
+        ctx.fillRoundRect = function(x,y,w,h,r) {
+           this.beginPath(); this.moveTo(x+r,y); this.lineTo(x+w-r,y); this.quadraticCurveTo(x+w,y,x+w,y+r); this.lineTo(x+w,y+h-r); this.quadraticCurveTo(x+w,y+h,x+w-r,y+h); this.lineTo(x+r,y+h); this.quadraticCurveTo(x,y+h,x,y+h-r); this.lineTo(x,y+r); this.quadraticCurveTo(x,y,x+r,y); this.closePath(); this.fill();
+        }
+        ctx.fillRoundRect(140, 1400, 800, 300, 24);
+
+        ctx.fillStyle = '#e8c870';
+        ctx.font = 'italic 38px "Noto Serif TC", serif';
+        
+        // Simple text wrap for quote
+        const words = level.quote.split('，');
+        let lineY = 1500;
+        ctx.fillText(words[0] + '，', 540, lineY);
+        if (words[1]) ctx.fillText(words.slice(1).join('，'), 540, lineY + 60);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.4)';
+        ctx.font = '32px Arial';
+        ctx.fillText('yvonneaura.github.io/quiz', 540, 1820);
+      };
+      // Fallback if image fails, just dark bg
+      img.onerror = () => { ctx.fillStyle='#f0ece0'; ctx.fillText('載入背景失敗', 540, 1000); }
+      img.src = 'img/og-cover.png';
+
+      document.getElementById('webShareBtn').onclick = () => {
+        canvas.toBlob(blob => {
+          if (!blob) return showToast('圖片產出失敗');
+          const file = new File([blob], 'tcm_quiz_result.png', { type: 'image/png' });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            navigator.share({
+              title: '我的濕氣體質檢測',
+              text: `我的濕氣等級是：${level.name}（${scorePercent}%）。快來測測你的體質！`,
+              files: [file]
+            }).catch(()=> showToast('分享取消或失敗'));
+          } else {
+             if(navigator.share) navigator.share({title: '濕氣檢測', text: `我的濕氣等級：${level.emoji} ${level.name} (${scorePercent}%)\n${level.subtitle}\n快來測量你的濕氣！`});
+             else showToast('瀏覽器不支援原生分享圖片');
+          }
+        });
+      };
+    }
+
+    window.downloadStory = function() {
+      const canvas = document.getElementById('storyCanvas');
+      const a = document.createElement('a');
+      a.download = 'my_tcm_result.png';
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+      showToast('圖片已下載！可分享至 Instagram 限時動態');
+    };
+
+    // ─── LocalStorage Save / Resume ───
+    function saveProgress() {
+      const data = { answers, currentQuestion };
+      localStorage.setItem('yvonne_quiz_progress', JSON.stringify(data));
+    }
+
+    function checkProgress() {
+      try {
+        const saved = localStorage.getItem('yvonne_quiz_progress');
+        if (saved) {
+          const data = JSON.parse(saved);
+          if (data && data.answers) {
+            const answeredCount = data.answers.filter(a => a !== null).length;
+            if (answeredCount > 0 && answeredCount < questions.length - 1) {
+              document.getElementById('resumeBanner').style.display = 'flex';
+              document.getElementById('resumeInfo').textContent = `已作答 ${answeredCount} / ${questions.length} 題`;
+            }
+          }
+        } else {
+          document.getElementById('resumeBanner').style.display = 'none';
+        }
+      } catch(e) {}
+    }
+
+    function resumeQuiz() {
+      try {
+        const saved = localStorage.getItem('yvonne_quiz_progress');
+        if (saved) {
+          const data = JSON.parse(saved);
+          answers = data.answers;
+          currentQuestion = data.currentQuestion || 0;
+          
+          document.getElementById('startScreen').style.display = 'none';
+          document.getElementById('quizScreen').style.display = 'block';
+          renderQuestion(currentQuestion);
+        }
+      } catch(e) {
+        startQuiz();
+      }
+    }
+
+    function discardProgress() {
+      localStorage.removeItem('yvonne_quiz_progress');
+      document.getElementById('resumeBanner').style.animation = 'fadeOut 0.3s forwards';
+      setTimeout(() => { document.getElementById('resumeBanner').style.display = 'none'; }, 300);
+    }
+
+    // Image Expand
+    window.expandImage = function(src) {
+      const overlay = document.createElement('div');
+      overlay.className = 'acupoint-img-expand';
+      overlay.innerHTML = `<img src="${src}" alt="放大穴位圖">`;
+      overlay.onclick = () => overlay.remove();
+      document.body.appendChild(overlay);
+    };
+
+    // ─── Init ───
+    initParticles();
+    checkProgress();
+  </script>
+</body>
+</html>
